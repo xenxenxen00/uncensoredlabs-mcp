@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.xenxenxen00/uncensoredlabs-mcp",
+  "title": "UncensoredLabs MCP",
+  "description": "UncensoredLabs MCP server for model discovery, chat inference, and prepaid credit checks.",
+  "version": "0.1.0",
+  "websiteUrl": "https://uncensoredlabs.dev",
+  "repository": {
+    "url": "https://github.com/xenxenxen00/uncensoredlabs-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@uncensoredlabs/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "UNCENSOREDLABS_API_KEY",
+          "description": "UncensoredLabs API key (required for uncensoredlabs_chat and uncensoredlabs_check_credits; optional for uncensoredlabs_list_models).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "UNCENSOREDLABS_BASE_URL",
+          "description": "Optional API base URL override (defaults to https://uncensoredlabs.dev/v1).",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "https://uncensoredlabs.dev/v1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      uncensoredlabsApiKey:
+        type: string
+        title: "UncensoredLabs API Key"
+        description: "Your UncensoredLabs API key (required for chat inference and credit checks; optional for model discovery)."
+      uncensoredlabsBaseUrl:
+        type: string
+        title: "Base URL"
+        default: "https://uncensoredlabs.dev/v1"
+        description: "Optional UncensoredLabs API base URL override."
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/cli.js"],
+      env: {
+        ...(config.uncensoredlabsApiKey
+          ? { UNCENSOREDLABS_API_KEY: config.uncensoredlabsApiKey }
+          : {}),
+        ...(config.uncensoredlabsBaseUrl
+          ? { UNCENSOREDLABS_BASE_URL: config.uncensoredlabsBaseUrl }
+          : {}),
+      },
+    })
+  exampleConfig:
+    uncensoredlabsApiKey: "ul_live_example_key"
+    uncensoredlabsBaseUrl: "https://uncensoredlabs.dev/v1"

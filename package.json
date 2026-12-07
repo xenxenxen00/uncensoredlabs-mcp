@@ -1,0 +1,57 @@
+{
+  "name": "@uncensoredlabs/mcp",
+  "version": "0.1.0",
+  "description": "Official Model Context Protocol (MCP) server for UncensoredLabs — model discovery, chat inference, and credit checks",
+  "mcpName": "io.github.xenxenxen00/uncensoredlabs-mcp",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "uncensoredlabs-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xenxenxen00/uncensoredlabs-mcp.git"
+  },
+  "homepage": "https://uncensoredlabs.dev",
+  "bugs": {
+    "url": "https://github.com/xenxenxen00/uncensoredlabs-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "uncensoredlabs",
+    "ai",
+    "llm"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
